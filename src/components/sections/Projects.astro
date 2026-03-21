@@ -16,10 +16,17 @@ function projectHref(locale: 'en' | 'es', path: string): string {
 
 function getTag(t: (k: string) => string, key: string): string {
   const val = t(key);
-  return val && !val.startsWith('projects.') ? val : (key.includes('alertaCoches') ? 'Scale Solutions' : 'Performance');
+  if (val && !val.startsWith('projects.')) return val;
+  if (key.includes('alertaCoches')) return 'Scale Solutions';
+  if (key.includes('lastOfSnacks')) return 'Real-time';
+  return 'Performance';
 }
 
+const SNACKS_CARD_IMAGE =
+  'https://imagedelivery.net/F646Wun-eua00pA0NmkORQ/740dbe63-9aea-482c-1504-e87221199500/public';
+
 const alertaCochesHref = projectHref(locale, '/projects/alertaCoches/');
+const lastOfSnacksHref = projectHref(locale, '/projects/the-last-of-the-snacks/');
 const santimarquezEsHref = projectHref(locale, '/projects/santimarquez-es/');
 ---
 
@@ -39,6 +46,24 @@ const santimarquezEsHref = projectHref(locale, '/projects/santimarquez-es/');
       >
         <div slot="visual" class="flex h-full min-h-[200px] items-center justify-center overflow-hidden bg-slate-100 dark:bg-slate-700">
           <img loading="lazy" src="/projects/alertaCoches-card.jpeg" alt="AlertaCoches.es — car listing" class="h-full w-full object-cover object-center" width="640" height="360" />
+        </div>
+      </ProjectCard>
+
+      <ProjectCard
+        title={t('projects.lastOfSnacks.title')}
+        description={t('projects.lastOfSnacks.shortDescription')}
+        tag={getTag(t, 'projects.lastOfSnacks.tag')}
+        href={lastOfSnacksHref}
+      >
+        <div slot="visual" class="flex h-full min-h-[200px] items-center justify-center overflow-hidden bg-slate-100 dark:bg-slate-700">
+          <img
+            loading="lazy"
+            src={SNACKS_CARD_IMAGE}
+            alt="The Last of the Snacks — multiplayer card game"
+            class="h-full w-full object-cover object-center"
+            width="640"
+            height="360"
+          />
         </div>
       </ProjectCard>
 

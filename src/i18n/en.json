@@ -72,12 +72,20 @@
       "architecture": "System architecture",
       "scalability": "Scalability decisions",
       "techStack": "Tech stack",
-      "outcome": "Business outcome"
+      "outcome": "Business outcome",
+      "tag": "Scale Solutions"
+    },
+    "lastOfSnacks": {
+      "title": "The Last of the Snacks",
+      "shortDescription": "Real-time browser game for 4–8 players: hidden roles, turn-based cards, WebSockets. Monorepo: Next.js 14, Fastify, shared TypeScript, Zod, Docker/Traefik.",
+      "description": "End-to-end product: lobby, rooms, authoritative game server, validated messages, i18n (EN/ES), and production-style deploy (nginx/Traefik, blue/green). Shows full-stack ownership beyond CRUD APIs.",
+      "tag": "Real-time"
     },
     "thisSite": {
       "title": "santimarquez.es",
       "shortDescription": "AI-augmented development: context, skills, agents, prompts. Built with Cursor; quality and consistency by design.",
-      "description": "Minimal, recruiter-optimized leadership positioning. Astro for speed and SEO, Tailwind for consistency, Motion One for lightweight animations."
+      "description": "Minimal, recruiter-optimized leadership positioning. Astro for speed and SEO, Tailwind for consistency, Motion One for lightweight animations.",
+      "tag": "Performance"
     }
   },
   "contact": {

@@ -1,0 +1,37 @@
+---
+/**
+ * Accent “play / live app” CTA — used next to GitHub on game-style project pages.
+ */
+interface Props {
+  href: string;
+  title: string;
+  subtitle: string;
+}
+
+const { href, title, subtitle } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group inline-flex w-fit items-center gap-3 rounded-xl border border-accent/25 bg-gradient-to-br from-accent/[0.07] to-white px-4 py-3 text-left shadow-sm ring-1 ring-accent/10 transition hover:border-accent/50 hover:shadow-md hover:ring-accent/20 dark:border-accent/30 dark:from-accent/10 dark:to-slate-900/60 dark:ring-accent/15 dark:hover:border-accent/55"
+>
+  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-white shadow-sm">
+    <svg class="h-5 w-5 translate-x-px" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"
+      ><path d="M8 5v14l11-7z"></path></svg
+    >
+  </span>
+  <span class="min-w-0 flex-1">
+    <span class="block text-sm font-semibold text-charcoal transition group-hover:text-accent dark:text-slate-100 dark:group-hover:text-accent">{title}</span>
+    <span class="mt-0.5 block truncate text-xs text-charcoal-light dark:text-slate-400">{subtitle}</span>
+  </span>
+  <svg
+    class="h-4 w-4 shrink-0 text-charcoal-light transition group-hover:text-accent dark:text-slate-500"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg
+  >
+</a>

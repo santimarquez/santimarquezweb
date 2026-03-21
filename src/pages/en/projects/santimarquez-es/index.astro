@@ -1,11 +1,13 @@
 ---
 import MainLayout from '../../../../layouts/MainLayout.astro';
+import ProjectGithubLink from '../../../../components/ui/ProjectGithubLink.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t } from '../../../../utils/i18n';
 
 const locale = 'en';
 const tBind = (key: string) => t(locale, key);
 const backHref = getRelativeLocaleUrl(locale, '/');
+const repoUrl = 'https://github.com/santimarquez/santimarquezweb';
 
 const stackPills = ['Astro 4', 'TypeScript', 'TailwindCSS', 'Motion One', 'View Transitions', 'i18n (EN/ES)', 'Docker', 'Nginx', 'Cursor'];
 
@@ -23,10 +25,20 @@ const aiFlowDiagram = `flowchart LR
 <MainLayout locale={locale} title="santimarquez.es — Santi Márquez" description="This site. AI-augmented development, Cursor, context, skills, agents, prompts. Recruiter-optimized leadership positioning.">
   <article class="px-4 py-12 sm:px-6 sm:py-16 md:py-24">
     <div class="mx-auto max-w-4xl">
-      <a href={backHref} class="inline-flex items-center gap-2 text-sm font-medium text-charcoal-light hover:text-accent dark:text-slate-400 dark:hover:text-accent">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
-        Back
-      </a>
+      <nav class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between" aria-label="Project">
+        <a
+          href={backHref}
+          class="inline-flex w-fit items-center gap-2 text-sm font-medium text-charcoal-light hover:text-accent dark:text-slate-400 dark:hover:text-accent"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg
+          >
+          Back
+        </a>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
+          <ProjectGithubLink href={repoUrl} title="View on GitHub" subtitle="santimarquez / santimarquezweb" />
+        </div>
+      </nav>
 
       <header class="mt-8">
         <h1 class="text-3xl font-bold text-charcoal dark:text-slate-100 md:text-4xl">santimarquez.es</h1>

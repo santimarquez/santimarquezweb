@@ -1,0 +1,175 @@
+---
+import MainLayout from '../../../../layouts/MainLayout.astro';
+import ProjectGithubLink from '../../../../components/ui/ProjectGithubLink.astro';
+import ProjectPlayGameLink from '../../../../components/ui/ProjectPlayGameLink.astro';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { t } from '../../../../utils/i18n';
+
+const locale = 'es';
+const tBind = (key: string) => t(locale, key);
+const backHref = getRelativeLocaleUrl(locale, '/');
+const repoUrl = 'https://github.com/santimarquez/TheLastOfSnack';
+const gameUrl = 'https://thelastofthesnacks.com/';
+
+const stackPills = [
+  'Next.js 14 (App Router)',
+  'React 18',
+  'TypeScript (strict)',
+  'Zustand',
+  'Fastify',
+  'WebSockets (@fastify/websocket)',
+  'Zod',
+  'npm workspaces',
+  'Docker / Docker Compose',
+  'nginx / Traefik',
+  'Blue/green deploy',
+  'i18n (EN/ES)',
+  'CSS Modules',
+];
+
+const systemDesignDiagram = `flowchart TB
+  subgraph client [Browser]
+    UI[Next.js 14 App Router<br/>React + Zustand]
+  end
+
+  subgraph monorepo [npm workspaces monorepo]
+    SHARED["@last-of-snack/shared<br/>types, domain constants"]
+    FE[frontend]
+    GS[game-server]
+    SHARED --> FE
+    SHARED --> GS
+  end
+
+  UI -->|HTTP: pages, assets| FE
+  UI -->|HTTP: create room<br/>/api/rooms proxy| FE
+  FE -->|HTTP: rooms API| GS
+  UI -->|WebSocket /ws<br/>game messages| GS
+
+  subgraph gs_internal [game-server internals]
+    WS[Fastify + @fastify/websocket]
+    ZOD[Zod message validation]
+    RM[RoomManager / rooms]
+    GE[GameEngine, turns, timers, cards]
+    WS --> ZOD --> RM --> GE
+  end
+
+  GS --> WS`;
+---
+
+<MainLayout
+  locale={locale}
+  title="The Last of the Snacks — Santi Márquez"
+  description="Juego multijugador en tiempo real con roles ocultos. Next.js, WebSockets con Fastify, TypeScript compartido, protocolo validado, despliegue producción."
+>
+  <article class="px-4 py-12 sm:px-6 sm:py-16 md:py-24">
+    <div class="mx-auto max-w-4xl">
+      <nav class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between" aria-label="Proyecto">
+        <a
+          href={backHref}
+          class="inline-flex w-fit items-center gap-2 text-sm font-medium text-charcoal-light hover:text-accent dark:text-slate-400 dark:hover:text-accent"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+            ><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg
+          >
+          Volver
+        </a>
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
+          <ProjectPlayGameLink href={gameUrl} title="Jugar" subtitle="thelastofthesnacks.com" />
+          <ProjectGithubLink href={repoUrl} title="Ver en GitHub" subtitle="santimarquez / TheLastOfSnack" />
+        </div>
+      </nav>
+
+      <header class="mt-8">
+        <h1 class="text-3xl font-bold text-charcoal dark:text-slate-100 md:text-4xl">The Last of the Snacks</h1>
+        <p class="mt-2 text-sm font-medium uppercase tracking-wider text-charcoal-light dark:text-slate-500">
+          Trust no one. Season aggressively.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-charcoal-light dark:text-slate-400">{tBind('projects.lastOfSnacks.description')}</p>
+      </header>
+
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-charcoal dark:text-slate-100">Resumen</h2>
+        <p class="mt-3 text-charcoal-light dark:text-slate-400">
+          Juego de cartas por turnos en el navegador con <strong>roles ocultos</strong>, para 4–8 jugadores. Cada partida vive en una sala con un bucle de juego en el servidor: configuración
+          del lobby, temporizadores de turno, resolución de cartas, espectadores y bots opcionales. El frontend es una experiencia Next.js cuidada; el backend es un servidor
+          <strong>autoritativo</strong> en Node para que el cliente nunca decida solo el resultado—el tipo de reparto que interesa en sistemas multijugador o tiempo real.
+        </p>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-charcoal dark:text-slate-100">Arquitectura</h2>
+        <p class="mt-3 text-charcoal-light dark:text-slate-400">
+          <strong>Monorepo (npm workspaces):</strong> el paquete <code class="rounded bg-slate-200 px-1 dark:bg-slate-700">@last-of-snack/shared</code> (tipos y constantes de dominio) se
+          compila primero y lo consumen ambas aplicaciones. El <strong>servidor de juego</strong> (Fastify + WebSocket) posee las salas y el estado en memoria. El
+          <strong>frontend</strong> (Next.js 14 App Router) gestiona la UI, el estado cliente (Zustand) y puede hacer proxy HTTP al servidor de juego para crear salas en desarrollo o detrás
+          de nginx en producción.
+        </p>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-charcoal dark:text-slate-100">Flujo en tiempo real y validación</h2>
+        <ul class="mt-3 space-y-2 text-charcoal-light dark:text-slate-400">
+          <li>
+            <strong>Conexión:</strong> los clientes abren WebSocket al servidor de juego (<code class="rounded bg-slate-200 px-1 dark:bg-slate-700">/ws</code>); los mensajes cubren unirse,
+            ajustes de lobby, chat, iniciar partida, jugar carta, reinicio, etc.
+          </li>
+          <li>
+            <strong>Estado autoritativo:</strong> <code class="rounded bg-slate-200 px-1 dark:bg-slate-700">GameEngine</code>, sistema de turnos, resolución de cartas y temporizadores corren en
+            servidor; los broadcasts mantienen a todos sincronizados (incluidos espectadores).
+          </li>
+          <li>
+            <strong>Protocolo con esquemas:</strong> las entradas se validan con <strong>Zod</strong> antes de tocar la lógica de juego—menos abuso y contrato explícito para nuevas features o
+            clientes móviles.
+          </li>
+          <li>
+            <strong>Capa HTTP:</strong> la creación de sala puede ir por <code class="rounded bg-slate-200 px-1 dark:bg-slate-700">/api/rooms</code> en Next (proxy) o directo al servidor de
+            juego según entorno—mismo patrón que muchos BFF en producción.
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-charcoal dark:text-slate-100">Diseño del sistema</h2>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-slate-700 dark:bg-slate-800/30">
+          <pre class="mermaid text-sm">{systemDesignDiagram}</pre>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-charcoal dark:text-slate-100">Entrega y operaciones</h2>
+        <p class="mt-3 text-charcoal-light dark:text-slate-400">
+          <strong>Docker Compose</strong> levanta frontend + servidor de juego + nginx en local; en producción hay <strong>Traefik</strong> y un flujo documentado
+          <strong>blue/green</strong> para actualizar sin cortes. Variables de entorno separan configuración pública del cliente de secretos de servidor—higiene habitual en producción.
+        </p>
+      </section>
+
+      <section class="mt-12">
+        <h2 class="text-xl font-bold text-charcoal dark:text-slate-100">Stack técnico</h2>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {
+            stackPills.map((tech) => (
+              <span class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-charcoal-light dark:border-slate-600 dark:bg-slate-700/50 dark:text-slate-300">
+                {tech}
+              </span>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </article>
+  <script>
+    async function runMermaid() {
+      try {
+        const mermaid = (await import('mermaid')).default;
+        mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+        await mermaid.run({ querySelector: '.mermaid', suppressErrors: true });
+      } catch (_) {}
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runMermaid);
+    } else {
+      runMermaid();
+    }
+    document.addEventListener('astro:page-load', runMermaid);
+  </script>
+</MainLayout>
