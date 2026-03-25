@@ -8,9 +8,9 @@
     "connect": "CONECTAR"
   },
   "hero": {
-    "headline": "Líder de ingeniería.",
-    "headlineLine2": "Arquitecto de sistemas.",
-    "subheadline": "Construyendo sistemas distribuidos escalables y culturas de ingeniería de alto rendimiento. Orientado a producto, liderazgo, 100% remoto.",
+    "headline": "Ingeniero de software senior.",
+    "headlineLine2": "Equipos de producto remotos.",
+    "subheadline": "Más de 15 años entregando productos backend y full-stack con ownership desde la arquitectura hasta producción. Mi foco está en sistemas distribuidos, fiabilidad y entrega pragmática para startups y product companies que trabajan en remoto y en asíncrono.",
     "contact": "Contacto",
     "downloadCv": "Descargar CV",
     "whatsapp": "WhatsApp",
@@ -31,27 +31,27 @@
   },
   "experience": {
     "title": "Cronología profesional",
-    "alertaCoches": { "role": "Liderazgo técnico y producto", "company": "AlertaCoches.es", "period": "Remoto · 5 años", "summary": "Agregador de anuncios de vehículos. Equipo de 4. Roadmap, mentoring, guía full-stack." },
-    "internations": { "role": "Senior Backend Engineer", "company": "InterNations GmbH", "period": "Remoto · 3,5 años", "summary": "Comunidad global de expatriados, +5M usuarios. Migración a SPA, arquitectura Strategy, despliegues." },
-    "enterticket": { "role": "Analista de software y Senior Backend Engineer", "company": "Enterticket", "period": "Remoto · 1 año", "summary": "Plataforma de ticketing en España. Stack AWS, comunicación con clientes (Chile, EE. UU.)." },
-    "gtmotive": { "role": "Fullstack Engineer", "company": "GtMotive", "period": "Híbrido · 6 años", "summary": "Software automotriz global. Proyecto Colossus, Laravel + MySQL, integraciones Oracle." }
+    "alertaCoches": { "role": "Senior Software Engineer / Tech Lead", "company": "AlertaCoches.es", "period": "Remoto · 5 años", "summary": "Plataforma de anuncios de vehículos a escala de producción. Marqué dirección técnica, seguí hands-on con Laravel, Vue, Node.js, RabbitMQ, MongoDB, MySQL y Airflow, y ayudé a un equipo remoto de 4 a entregar con fiabilidad." },
+    "internations": { "role": "Senior Backend Engineer", "company": "InterNations GmbH", "period": "Remoto · 3,5 años", "summary": "Plataforma con +5M usuarios. Desarrollo de servicios backend, soporte a la migración a SPA, participación en decisiones de arquitectura y ownership de despliegues en un entorno remoto de producto." },
+    "enterticket": { "role": "Analista de software y Senior Backend Engineer", "company": "Enterticket", "period": "Remoto · 1 año", "summary": "Plataforma de ticketing en España. Entrega de sistemas backend sobre AWS y trabajo directo con clientes y partners en Chile y EE. UU., equilibrando necesidades de producto e implementación." },
+    "gtmotive": { "role": "Fullstack Engineer", "company": "GtMotive", "period": "Híbrido · 6 años", "summary": "Plataforma global de software de automoción. Ownership de entregas full-stack complejas en Colossus, desarrollo con Laravel + MySQL e integraciones con Oracle." }
   },
   "projects": {
     "title": "Proyectos destacados",
     "alertaCoches": { "title": "AlertaCoches.es",
-      "shortDescription": "Arquitectura en tres repos (web, worker, Airflow), event-driven con RabbitMQ. Diseño de sistema y escalabilidad para 12M+ anuncios.",
-      "description": "Agregador de anuncios de coches con 38K usuarios mensuales, 11M anuncios y 750K activos. Lideré un equipo de 4; roadmap, estabilidad y escalabilidad.", "architecture": "Arquitectura del sistema", "scalability": "Decisiones de escalabilidad", "techStack": "Stack técnico", "outcome": "Resultado de negocio", "tag": "Escalabilidad" },
+      "shortDescription": "Arquitectura en tres repos (web, worker, Airflow), event-driven con RabbitMQ. Preparado para 12M+ anuncios, pipelines de ingesta y búsqueda a escala.",
+      "description": "Plataforma de anuncios de coches con 38K usuarios mensuales, 11M+ anuncios y 750K activos. Impulsé arquitectura, estabilidad backend, flujo de datos y escalabilidad manteniendo cercanía con la implementación y con el impacto de producto.", "architecture": "Arquitectura del sistema", "scalability": "Decisiones de escalabilidad", "techStack": "Stack técnico", "outcome": "Resultado de negocio", "tag": "Escalabilidad" },
     "lastOfSnacks": {
       "title": "The Last of the Snacks",
       "shortDescription": "Juego multijugador en tiempo real (4–8): roles ocultos, cartas por turnos, WebSockets. Monorepo: Next.js 14, Fastify, TypeScript compartido, Zod, Docker/Traefik.",
       "description": "Producto de punta a punta: lobby, salas, servidor de juego autoritativo, mensajes validados, i18n (EN/ES) y despliegue tipo producción (nginx/Traefik, blue/green). Demuestra ownership full-stack más allá de APIs CRUD.",
       "tag": "Tiempo real"
     },
-    "thisSite": { "title": "santimarquez.es", "shortDescription": "Desarrollo aumentado por IA: context, skills, agents, prompts. Hecho con Cursor; calidad y consistencia por diseño.", "description": "Posicionamiento de liderazgo minimalista. Astro (velocidad y SEO), Tailwind (consistencia), Motion One (animaciones ligeras).", "tag": "Rendimiento" }
+    "thisSite": { "title": "santimarquez.es", "shortDescription": "Workflow de desarrollo asistido por IA con Cursor, contexto estructurado, prompts reutilizables y patrones consistentes.", "description": "Sitio personal construido con Astro, Tailwind y Motion One. Enfocado en rendimiento, SEO y comunicación técnica clara, con workflows asistidos por IA que encajan bien en equipos de producto modernos.", "tag": "Rendimiento" }
   },
   "contact": {
-    "title": "Trabajemos juntos.",
-    "subtext": "Abierto a roles de asesoría estratégica y oportunidades de liderazgo.",
+    "title": "Abierto a equipos de producto remotos.",
+    "subtext": "Interesado en roles como Senior Software Engineer en startups remotas europeas y product companies de EE. UU., especialmente backend o full-stack con sistemas distribuidos, ownership de producto e impacto de negocio visible.",
     "name": "NOMBRE COMPLETO",
     "namePlaceholder": "Juan García",
     "email": "CORREO ELECTRÓNICO",
