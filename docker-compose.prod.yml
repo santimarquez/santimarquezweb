@@ -2,7 +2,8 @@
 # Run: docker compose -f docker-compose.yml -f docker-compose.prod.yml up
 services:
   santimarquez:
-    ports: []  # no host port; Traefik routes by Host
+    ports: !reset []  # no host port; Traefik routes by Host. Without !reset, the port of the base file stays open
+    restart: unless-stopped
     networks:
       - default
       - inverseproxy_shared
